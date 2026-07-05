@@ -1,0 +1,28 @@
+{% extends 'generic/list.html' %}
+{% block title %}Attendance — AMS{% endblock %}
+
+{% block table_headers %}
+<th>Roll No</th><th>Student</th><th>Subject</th><th>Date</th><th>Status</th><th>Teacher</th>
+{% if user.is_teacher_user or user.is_admin_user %}<th width="120">Actions</th>{% endif %}
+{% endblock %}
+
+{% block table_body %}
+{% for record in records %}
+<tr>
+    <td>{{ record.student.roll_number }}</td>
+    <td>{{ record.student.full_name }}</td>
+    <td>{{ record.subject.name }}</td>
+    <td>{{ record.date }}</td>
+    <td><span class="badge badge-{{ record.status }}">{{ record.get_status_display }}</span></td>
+    <td>{{ record.teacher.full_name }}</td>
+    {% if user.is_teacher_user or user.is_admin_user %}
+    <td>
+        <a href="{% url 'attendance:attendance_edit' record.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+        <a href="{% url 'attendance:attendance_delete' record.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+    </td>
+    {% endif %}
+</tr>
+{% empty %}
+<tr><td colspan="7" class="text-center text-muted py-4">No attendance records found.</td></tr>
+{% endfor %}
+{% endblock %}

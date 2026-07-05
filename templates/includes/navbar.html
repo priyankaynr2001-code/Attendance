@@ -1,0 +1,19 @@
+<nav class="top-navbar">
+    <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-link d-md-none p-0" id="sidebarToggle">
+            <i class="bi bi-list fs-4"></i>
+        </button>
+        <h5 class="mb-0">{% block page_title %}Dashboard{% endblock %}</h5>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-primary">{{ user.get_role_display }}</span>
+        <span class="text-muted d-none d-sm-inline">
+            <i class="bi bi-person"></i> {{ user.get_full_name|default:user.username }}
+        </span>
+    </div>
+</nav>
+<script>
+document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+    document.getElementById('sidebar').classList.toggle('show');
+});
+</script>

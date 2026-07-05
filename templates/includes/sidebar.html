@@ -1,0 +1,76 @@
+<nav class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <i class="bi bi-calendar-check"></i> AMS
+    </div>
+    <div class="sidebar-nav">
+        <a href="{% url 'dashboard:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+
+        {% if user.is_admin_user %}
+        <div class="nav-section">Management</div>
+        <a href="{% url 'departments:department_list' %}" class="nav-link">
+            <i class="bi bi-building"></i> Departments
+        </a>
+        <a href="{% url 'courses:course_list' %}" class="nav-link">
+            <i class="bi bi-book"></i> Courses
+        </a>
+        <a href="{% url 'students:student_list' %}" class="nav-link">
+            <i class="bi bi-people"></i> Students
+        </a>
+        <a href="{% url 'teachers:teacher_list' %}" class="nav-link">
+            <i class="bi bi-person-badge"></i> Teachers
+        </a>
+        <a href="{% url 'subjects:subject_list' %}" class="nav-link">
+            <i class="bi bi-journal-text"></i> Subjects
+        </a>
+        <a href="{% url 'subjects:assignment_list' %}" class="nav-link">
+            <i class="bi bi-link-45deg"></i> Assign Teachers
+        </a>
+        <a href="{% url 'accounts:user_list' %}" class="nav-link">
+            <i class="bi bi-person-gear"></i> Users
+        </a>
+        {% endif %}
+
+        <div class="nav-section">Attendance</div>
+        <a href="{% url 'attendance:attendance_list' %}" class="nav-link">
+            <i class="bi bi-list-check"></i> View Attendance
+        </a>
+        {% if user.is_teacher_user or user.is_admin_user %}
+        <a href="{% url 'attendance:mark_attendance' %}" class="nav-link">
+            <i class="bi bi-pencil-square"></i> Mark Attendance
+        </a>
+        {% endif %}
+        {% if user.is_student_user %}
+        <a href="{% url 'attendance:my_attendance' %}" class="nav-link">
+            <i class="bi bi-bar-chart"></i> My Attendance
+        </a>
+        {% endif %}
+
+        {% if user.is_teacher_user or user.is_admin_user %}
+        <div class="nav-section">Reports</div>
+        <a href="{% url 'reports:report' %}" class="nav-link">
+            <i class="bi bi-file-earmark-bar-graph"></i> Reports
+        </a>
+        {% if user.is_teacher_user %}
+        <a href="{% url 'subjects:my_subjects' %}" class="nav-link">
+            <i class="bi bi-journal-bookmark"></i> My Subjects
+        </a>
+        <a href="{% url 'students:student_list_teacher' %}" class="nav-link">
+            <i class="bi bi-people"></i> Students
+        </a>
+        {% endif %}
+        {% endif %}
+
+        <div class="nav-section">Account</div>
+        <a href="{% url 'accounts:profile' %}" class="nav-link">
+            <i class="bi bi-person-circle"></i> Profile
+        </a>
+        <form method="post" action="{% url 'accounts:logout' %}" class="m-0">
+            {% csrf_token %}
+            <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </button>
+        </form>
+    </div>
+</nav>

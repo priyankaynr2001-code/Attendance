@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Delete Attendance — AMS{% endblock %}
+{% block page_title %}Delete Attendance{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="form-card text-center">
+            <h5>Delete attendance for {{ record.student.roll_number }} on {{ record.date }}?</h5>
+            <form method="post" class="d-flex justify-content-center gap-2 mt-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a href="{% url 'attendance:attendance_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

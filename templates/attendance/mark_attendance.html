@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Mark Attendance — AMS{% endblock %}
+{% block page_title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="form-card mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Subject</label>
+            <select name="subject" class="form-select" required>
+                <option value="">Select Subject</option>
+                {% for field in bulk_form.subject.field.queryset %}
+                <option value="{{ field.pk }}" {% if request.GET.subject == field.pk|stringformat:"s" %}selected{% endif %}>{{ field.name }} ({{ field.code }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" value="{{ att_date }}" required>
+        </div>
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-outline-primary">Load Students</button>
+        </div>
+    </form>
+</div>
+
+{% if selected_subject and students %}
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="subject" value="{{ selected_subject.pk }}">
+    <input type="hidden" name="date" value="{{ att_date }}">
+    <div class="table-card">
+        <div class="card-header d-flex justify-content-between">
+            <span>{{ selected_subject.name }} — {{ att_date }}</span>
+            <button type="submit" class="btn btn-primary btn-sm"><i class="bi bi-check-lg"></i> Save Attendance</button>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr><th>Roll No</th><th>Name</th><th>Status</th><th>Remarks</th></tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.roll_number }}</td>
+                        <td>{{ student.full_name }}</td>
+                        <td>
+                            <select name="status_{{ student.pk }}" class="form-select form-select-sm">
+                                <option value="present" {% if student.existing_attendance and student.existing_attendance.status == 'present' %}selected{% endif %}>Present</option>
+                                <option value="absent" {% if student.existing_attendance and student.existing_attendance.status == 'absent' %}selected{% endif %}>Absent</option>
+                                <option value="late" {% if student.existing_attendance and student.existing_attendance.status == 'late' %}selected{% endif %}>Late</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" name="remarks_{{ student.pk }}" class="form-control form-control-sm"
+                                   value="{% if student.existing_attendance %}{{ student.existing_attendance.remarks }}{% endif %}" placeholder="Optional">
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</form>
+{% elif request.GET.subject %}
+<div class="alert alert-info">No active students found for this course.</div>
+{% else %}
+<div class="alert alert-secondary">Select a subject and date to mark attendance.</div>
+{% endif %}
+{% endblock %}

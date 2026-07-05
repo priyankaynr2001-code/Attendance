@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Delete User — AMS{% endblock %}
+{% block page_title %}Delete User{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="form-card text-center">
+            <h5>Delete user {{ user_obj.username }}?</h5>
+            <form method="post" class="d-flex justify-content-center gap-2 mt-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

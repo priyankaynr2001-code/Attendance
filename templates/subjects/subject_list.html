@@ -1,0 +1,24 @@
+{% extends 'generic/list.html' %}
+{% block title %}Subjects — AMS{% endblock %}
+
+{% block table_headers %}
+<th>Name</th><th>Code</th><th>Course</th><th>Semester</th><th>Credits</th><th width="150">Actions</th>
+{% endblock %}
+
+{% block table_body %}
+{% for subject in subjects %}
+<tr>
+    <td>{{ subject.name }}</td>
+    <td>{{ subject.code }}</td>
+    <td>{{ subject.course.name }}</td>
+    <td>{{ subject.semester }}</td>
+    <td>{{ subject.credits }}</td>
+    <td>
+        <a href="{% url 'subjects:subject_edit' subject.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+        <a href="{% url 'subjects:subject_delete' subject.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="6" class="text-center text-muted py-4">No subjects found.</td></tr>
+{% endfor %}
+{% endblock %}

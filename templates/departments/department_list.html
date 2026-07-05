@@ -1,0 +1,22 @@
+{% extends 'generic/list.html' %}
+{% block title %}Departments — AMS{% endblock %}
+
+{% block table_headers %}
+<th>Name</th><th>Code</th><th>Created</th><th width="150">Actions</th>
+{% endblock %}
+
+{% block table_body %}
+{% for dept in departments %}
+<tr>
+    <td>{{ dept.name }}</td>
+    <td><span class="badge bg-secondary">{{ dept.code }}</span></td>
+    <td>{{ dept.created_at|date:"M d, Y" }}</td>
+    <td>
+        <a href="{% url 'departments:department_edit' dept.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+        <a href="{% url 'departments:department_delete' dept.pk %}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+    </td>
+</tr>
+{% empty %}
+<tr><td colspan="4" class="text-center text-muted py-4">No departments found.</td></tr>
+{% endfor %}
+{% endblock %}

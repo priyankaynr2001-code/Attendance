@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}My Attendance — AMS{% endblock %}
+{% block page_title %}My Attendance{% endblock %}
+
+{% block content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <div class="text-muted small">Overall Percentage</div>
+                <div class="stat-value {% if overall.percentage >= 75 %}pct-high{% elif overall.percentage >= 50 %}pct-medium{% else %}pct-low{% endif %}">{{ overall.percentage }}%</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="table-card">
+            <div class="card-header">Subject-wise</div>
+            <ul class="list-group list-group-flush">
+                {% for item in subject_wise %}
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>{{ item.subject.name }}</span>
+                    <span>{{ item.percentage }}%</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">No data.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="table-card">
+            <div class="card-header">Recent Records</div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light"><tr><th>Subject</th><th>Date</th><th>Status</th></tr></thead>
+                    <tbody>
+                        {% for record in recent_records %}
+                        <tr>
+                            <td>{{ record.subject.name }}</td>
+                            <td>{{ record.date }}</td>
+                            <td><span class="badge badge-{{ record.status }}">{{ record.get_status_display }}</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Remove Assignment — AMS{% endblock %}
+{% block page_title %}Remove Assignment{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="form-card text-center">
+            <h5>Remove {{ assignment.teacher }} from {{ assignment.subject }}?</h5>
+            <form method="post" class="d-flex justify-content-center gap-2 mt-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Remove</button>
+                <a href="{% url 'subjects:assignment_list' %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
